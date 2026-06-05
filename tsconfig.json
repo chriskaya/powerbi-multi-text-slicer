@@ -7,7 +7,7 @@
         "sourceMap": true,
         "outDir": "./.tmp/build/",
         "declaration": true,
-        "noImplicitAny": false,
+        "noImplicitAny": true,
         "skipLibCheck": true,
         "noEmitOnError": true,
         "experimentalDecorators": true,
@@ -15,6 +15,5 @@
         "strictNullChecks": true,
         "lib": ["ES2022", "DOM"]
     },
-    "include": ["src/**/*.ts"],
     "files": ["./src/visual.ts"]
 }

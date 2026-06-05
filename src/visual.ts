@@ -158,15 +158,15 @@ export class Visual implements IVisual {
         }
         this.restoredFromState = true;
 
-        const objects = dataView && dataView.metadata && dataView.metadata.objects;
-        const general = objects && (objects as any)[FILTER_OBJECT_NAME];
-        const persisted = general && general[FILTER_PROPERTY_NAME];
+        const objects = dataView?.metadata?.objects;
+        const general = objects?.[FILTER_OBJECT_NAME];
+        const persisted = general?.[FILTER_PROPERTY_NAME];
 
         if (!persisted) {
             return;
         }
 
-        const values: unknown = (persisted as any).values;
+        const values: unknown = (persisted as unknown as Record<string, unknown>)["values"];
         if (Array.isArray(values) && values.length > 0) {
             this.textarea.value = values
                 .map(v => (v == null ? "" : String(v)))
@@ -280,8 +280,8 @@ export class Visual implements IVisual {
     }
 
     private restoreTextareaSize(dataView: DataView | undefined): void {
-        const objects = dataView && dataView.metadata && dataView.metadata.objects;
-        const layout = objects && (objects as any)[LAYOUT_OBJECT_NAME];
+        const objects = dataView?.metadata?.objects;
+        const layout = objects?.[LAYOUT_OBJECT_NAME];
         if (!layout) {
             return;
         }
